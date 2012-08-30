@@ -1,4 +1,4 @@
-Durbinlib is the kitchen sink of java/groovy functionality that I use every day.  The general-interest packages in durbinlib include:
+Durbinlib is the kitchen sink of java/groovy functionality that I use every day.  I might eventually separate this into individual libraries with more narrow focus, and when someone else contributes I'll change the vanity name ;-), but for the moment it's just a big grab-bag of useful things.  The general-interest packages in durbinlib include:
 
 * '''durbin.charts:'''  Support for common kinds of charts: line chart, xyplot, hist.  Based on JFreeChart but includes lots of sugar to make it easier to make commonly used charts and support for saving them in various formats. Also has support for creating a chart and displaying it in a GUI with a single command. 
 
