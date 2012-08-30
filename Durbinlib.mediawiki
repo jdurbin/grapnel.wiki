@@ -1,9 +1,11 @@
 Durbinlib is the kitchen sink of java/groovy functionality that I use every day.  The general-interest packages in durbinlib include:
 
 * '''durbin.charts:'''  Support for common kinds of charts: line chart, xyplot, hist.  Based on JFreeChart but includes lots of sugar to make it easier to make commonly used charts and support for saving them in various formats. Also has support for creating a chart and displaying it in a GUI with a single command. 
+
 * '''durbin.stat:'''  Statistical classes.  
 ** BimodalMixtureModel Class to compute parameters of a mixture model given data (based on SSJ) and a bimodality index from that. 
 ** KolmogorovSmirnov class to compute KolmogorovSmirnov statistics from data. 
+
 * '''durbin.util:''' Core functionality of durbinlib.  
 ** '''DoubleTable'''  Implements a high-performance 2D table of doubles accessible by index or name. Backed by colt DenseDoubleMatrix.  Includes syntatic sugar to allow [] notation, eachRow closures, etc. from Groovy and functionality to read/write tables to files in a fairly high performance way. 
 **  '''Table''' Implements a fairly high-performance 2D object table.  Same functionality as DoubleTable generalized to a table of objects.  Not as efficient as DoubleTable for numeric data, but still fairly efficient.
@@ -16,4 +18,5 @@ Durbinlib is the kitchen sink of java/groovy functionality that I use every day.
 ** '''Perlism''' Written to provide some functions found in Perl and missed by Perl colleagues. 
 ** '''RunBash''' Class to support running bash scripts from Groovy like,  "ls -al".bash().  Actually runs the shell with the commands, so it supports wildcards, piping, and other things .execute() chokes on.  Even bash scripts can be run, like "for file in $(cat list.txt); do echo $file;done".bash()
 ** '''SSHPortForwarder''' Class to do port forwarding from within Java/Groovy (say, for example, to access a database behind a firewall).  Based on jsch.  
-* '''durbin.weka''' Support for 
+
+* '''durbin.weka''' Support for working with Weka.  Lots of support for making an automated pipeline and for making trained classifiers into production-usable self-contained objects.  Perhaps most happily for weka library users, includes extensive support for instance IDs, including ability to access instances by ID.  Lots of functionality for accessing attributes and instances by name with [] notation in Groovy.  Forms the core of [http://jdurbin.github.com/wekaMine/ wekaMine]
