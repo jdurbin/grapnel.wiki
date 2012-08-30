@@ -1,0 +1,12 @@
+Durbinlib is the kitchen sink of java/groovy functionality that I use every day.  The general-interest packages in durbinlib include:
+
+* **durbin.charts:**  Support for common kinds of charts.  Based on JFreeChart but includes lots of sugar to make
+  it easier to make commonly used charts and support for saving them in various formats. 
+
+* **durbin.stat:**  Statistical calculations.  Currently just a class to compute parameters of a mixture model 
+  given data (based on SSJ) and a bimodality index from that, and another class to compute KolmogorovSmirnov statistics based on distributions. 
+
+* **durbin.util:** Core functionality of durbinlib.  
+** DoubleTable  Implements a high-performance 2D table of doubles accessible by index or name. 
+
+
