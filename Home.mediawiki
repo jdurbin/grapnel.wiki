@@ -2,7 +2,6 @@
 
 * '''durbin.charts:'''  Support for common kinds of charts: line chart, xyplot, hist.  Based on JFreeChart but includes lots of sugar to make it easier to make commonly used charts and support for saving them in various formats. Also has support for creating a chart and displaying it in a GUI with a single command. 
 
-
 * '''durbin.stat:'''  Statistical classes.  
 ** BimodalMixtureModel Class to compute parameters of a mixture model given data (based on SSJ) and a bimodality index from that. 
 ** KolmogorovSmirnov class to compute KolmogorovSmirnov statistics from data. 
