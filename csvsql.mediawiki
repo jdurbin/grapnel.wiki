@@ -4,9 +4,9 @@ csvsql is a [http://groovy.codehaus.org/ Groovy] command line script that treate
 ==Usage==
 Input CSV files must have comma separated columns and the first line must contain column names. In general, the requirements for the SQL queries are: 
  
- # The query MUST be in format "select X from Y where Z"
- # The table(s) in the Y term must be the csv file name, which must end in .csv
- # Everywhere except for the Y term, the table name is used without the .csv extension or path. 
+ * The query MUST be in format "select X from Y where Z"
+ * The table(s) in the Y term must be the csv file name, which must end in .csv
+ * Everywhere except for the Y term, the table name is used without the .csv extension or path. 
  
 Other than that, arbitrary X, Y, and Z terms that form [http://www.h2database.com/html/grammar.html valid sql for the h2 database engine] should work.  This is probably best shown by examples. 
 
