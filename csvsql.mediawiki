@@ -1,8 +1,8 @@
 ==csvsql==
 csvsql is a [http://groovy.codehaus.org/ Groovy] command line script that treates csv files as database tables.  csvsql allows you to perform arbitrary queries on those files, including multi-file joins. The core functionality is provided by the [http://www.h2database.com/html/main.html h2 database engine].  
 
-==Usage==
-Input CSV files must have comma separated columns and the first line must contain column names. In general, the requirements for the SQL queries are: 
+===Usage===
+Input CSV files must have comma separated columns (update: h2 now supports tab columns as well, so that will be supported soon) and the first line must contain column names. In general, the requirements for the SQL queries are: 
 
 * The query MUST be in format "select X from Y where Z"
 * The table(s) in the Y term must be the csv file name, which must end in .csv
@@ -37,12 +37,12 @@ You can also enter the query on multiple lines like:
   > from people.csv,children.csv
   > where people.name=children.name and people.age < 40"
 
-== Installation ==
+=== Installation ===
 You will need to have Groovy installed, which in turn requires that you have a fairly recent version of Java installed.  Visit the [http://groovy.codehaus.org/ Groovy website] for [http://groovy.codehaus.org/Tutorial+1+-+Getting+started Groovy installation instructions].   Once Groovy is installed, just clone durbinlib and point your path to durbinlib/scripts.   It is suggested that you set your environment variable to tell Groovy to start up Java with a lot of RAM and to run in server mode which encourages early JIT which improves performance of long running jobs at the expense of startup time (or not if startup is more important to you and your queries are small):
 
  export JAVA_OPTS='-Xms500m -Xmx3000m -server'
 
-== Implementation Details ==
+=== Implementation Details ===
 
 The power for the sql queries comes from the [http://www.h2database.com/html/main.html h2 database engine] , which means that the sql support is much better than had I attempted to write my own sql parser.   I have really only written a pretty thin wrapper for h2 functionality.    This is just a quick and dirty script with lots of rough edges, but I have already found it very useful so it seemed good to put it out there.  One rough edge worth mentioning concerns the rigidity of the  "select X from Y where Z" format requirement.  You can't write a query like:
 
@@ -54,5 +54,5 @@ but instead need to do something silly like:
 
 This could obviously be fixed in a straightforward way,  but I have other things to do at the moment. 
 
-== Performance ==
+=== Performance ===
 The main reason for writing csvsql to work with tables that are too large and cumbersome to explore in a spreadsheet.  I typically process csv files containing between 100k and 1M records, with usually a few hundred columns.   csvsql can perform a select on a file 100k rows in length and output 10k results to a file in 5-8 seconds on a 2007 MacBook Pro.   That includes the time to read and create the in-RAM database from the CSV file.  That seems pretty quick to me, quick enough that it isn't a problem creating the in-RAM database with each invocation.    Nonetheless, I may add an option to this script that creates a daemon that loads the tables and serves them as long as the daemon is running, and when run with a different option will look to an existing daemon for the tables.   The idea is to still be lighter-weight than most database creation options, for quick and dirty file exploration, but to get a speed boost for repeated queries to the same large file. 
