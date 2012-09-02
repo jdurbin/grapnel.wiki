@@ -7,7 +7,7 @@ Input CSV files must have comma separated columns (''update'': h2 now supports a
 * The query MUST be in format "select X from Y where Z"
 * The table(s) in the Y term must be the csv file name, which must end in .csv
 * Everywhere except for the Y term, the table name is used without the .csv extension or path. 
- 
+
 Other than that, arbitrary X, Y, and Z terms that form [http://www.h2database.com/html/grammar.html valid sql for the h2 database engine] should work.  This is probably best shown by examples. 
 
 Examples:
