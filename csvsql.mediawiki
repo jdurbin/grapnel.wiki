@@ -2,7 +2,7 @@
 csvsql is a command line script that treates csv files as database tables.  csvsql allows you to perform arbitrary queries on those files, including multi-file joins. The core functionality is provided by the [http://www.h2database.com/html/main.html h2 database engine].  csvsql itself is written in [http://groovy.codehaus.org/ Groovy], but is simply run like like any command-line program. 
 
 =Usage=
-Input CSV files must have comma separated columns (''update'': h2 now supports tab columns as well, so that will be supported soon) and the first line must contain column names. In general, the requirements for the SQL queries are: 
+Input CSV files must have comma separated columns (''update'': h2 now supports arbitrary separators as well, so that will be supported soon) and the first line must contain column names. In general, the requirements for the SQL queries are: 
 
 * The query MUST be in format "select X from Y where Z"
 * The table(s) in the Y term must be the csv file name, which must end in .csv
