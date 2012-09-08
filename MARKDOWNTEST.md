@@ -1,5 +1,3 @@
-# Heading anyone?
-
 ## durbinlib
 
 **durbinlib** is a library of functionality to help with performing data analysis in Groovy, especially machine learning and bioinformatics data analysis.  There is no clean boundaries for what is in durbinlib.  durbinlib is simply the kitchen sink of java/groovy functionality that I use every day.  If I write a useful utility or bit of code I expect I'll want again, I put it in durbinlib.   I might eventually separate this into individual libraries with more narrow focus, and when someone else contributes I'll definitely change the name to something less personal, but for the moment it's just a big grab-bag of useful things.  The general-interest packages in durbinlib include:
