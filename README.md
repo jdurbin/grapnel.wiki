@@ -24,7 +24,8 @@
 
 * **scripts** Collection of command-line scripts (groovy). 
     * **[[csvsql]]**  Fairly polished script that lets you perform full SQL queries on csv table files (including joins on multiple files).  Note: has an old Google Projects page here: [old csvsql] (http://code.google.com/p/gcsvsql/) that is no longer maintained.  Git is now the latest official version.   
-    * **viewtab** A BIG DATA spreadsheet.  Want to view data in a spreadsheet but spreadsheets choke on 30,000 rows and 2,000 columns?  Then viewtab is for you! Just for viewing and sorting data now, but stay tuned!  Read about it on my website here: [viewtab] (http://bayesianconspiracy.blogspot.com/2012/06/quick-csvtab-file-viewer.html viewtab)
+    * **viewtab** A BIG DATA spreadsheet.  Want to view data in a spreadsheet but spreadsheets choke on 30,000 rows and 2,000 columns?  Then viewtab is for you! Just for viewing and sorting data now, but stay tuned!  Read more about it here: [viewtab] (http://bayesianconspiracy.blogspot.com/2012/06/quick-csvtab-file-viewer.html viewtab)
+    ![viewtab](https://raw.github.com/jdurbin/durbinlib/master/img/viewtab.jpg)         
     * **cutbyname** Like cut, but cuts columns by column name. 
     * **rename** Rename batch of files based on regular expression find and replace. 
     * **tablesize**  How big is that csv/tab file in rows/columns? 
