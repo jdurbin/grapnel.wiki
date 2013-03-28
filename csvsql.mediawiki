@@ -19,6 +19,7 @@ Full path names should work fine:
 You can even do queries with sum and average and so on like:
 
  csvsql "select sum(score) from people.csv where age < 40"
+ csvsql "select alcohol,count(*) from beer.tab group by alcohol"
 
 If children.csv is a file with same key name as people, then you can join query like: 
 
