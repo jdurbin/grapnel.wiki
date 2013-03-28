@@ -23,7 +23,7 @@ You can even do queries with sum and average and so on like:
 
 If children.csv is a file with same key name as people, then you can join query like: 
 
- csvsql "select people.name,children.child from people.csv,children.csv where people.name=children.name"
+ csvsql "select people.name,children.child from people.csv, children.csv where people.name=children.name"
 
 You can also enter the query on multiple lines like:
 
@@ -41,7 +41,9 @@ rename an output column:
 
 alias names for convenience:
  
- csvsql "select p.name,c.child from people.csv as p,children.csv as c where p.name=c.name"
+ csvsql "select p.name,c.child from people.csv as p, children.csv as c where p.name=c.name"
+
+(NOTE: There is one caveat that shows up here... there must be a space before each file name, so here there must be a space between , and children.csv). 
 
 And so on...
 
