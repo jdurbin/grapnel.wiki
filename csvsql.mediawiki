@@ -74,7 +74,7 @@ It is suggested that you set your environment variable to tell Groovy to start u
  export JAVA_OPTS='-Xms500m -Xmx3000m -server'
 
 = Implementation Details =
-The power for the sql queries comes from the [http://www.h2database.com/html/main.html h2 database engine] , which means that the sql support is much better than had I attempted to write my own sql parser.  
+All of the real power for the sql queries comes from the excellent [http://www.h2database.com/html/main.html h2 database engine] , which means that the sql support is much better than had I attempted to write my own sql parser.  
 
 = Planned Improvements =
 It should be fairly easy to lift the restriction that queries have the form "select X from Y" or "select X from Y where Z" to allow ANY arbitrary h2 database query.  
