@@ -53,7 +53,7 @@ And so on...
 
 Files can be either tab delimited or comma delimited and must end in one of .csv, .tsv, or .tab.  It is necessary refer to the file by file name at least once in the query, but thereafter it can be referred to either with the file name or the root name (e.g. beer for beer.tab). 
 
-The file name can only have one "." in it.  So vijver2002.clinical.tab won't work, but vijver2002_clinical.tab will.  This restriction comes from h2 database functions and is not easily fixed given the exposed API.
+The file name can only have one "." in it.  So vijver2002.clinical.tab won't work, but vijver2002_clinical.tab will.  This restriction comes from h2 database functions and is not easily fixed given the exposed API.  Update: Actually, this may be fixable... not trivial, but not too hard. 
 
 In the query there must be a space before each file name, so in this query:
  
