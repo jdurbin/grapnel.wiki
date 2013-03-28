@@ -43,8 +43,6 @@ alias names for convenience:
  
  csvsql "select p.name,c.child from people.csv as p, children.csv as c where p.name=c.name"
 
-(NOTE: There is one caveat that shows up here... there must be a space before each file name, so here there must be a space between , and children.csv). 
-
 And so on...
 
   csvsql "select brand,count(*) from beer.tab group by brand having count(*) > 2"
@@ -52,6 +50,12 @@ And so on...
 = Caveats =
 
 Files can be either tab delimited or comma delimited and must end in one of .csv, .tsv, or .tab.  It is necessary refer to the file by file name at least once in the query, but thereafter it can be referred to either with the file name or the root name (e.g. beer for beer.tab). 
+
+In the query there must be a space before each file name, so in this query:
+ 
+ csvsql "select p.name,c.child from people.csv as p, children.csv as c where p.name=c.name"
+
+the space between the "," and children.csv is obligatory. 
 
 Currently all files referenced in a given query must be in same format (tab or comma). The output format of the query will be in the same format as the input files.  csvsql infers file type by looking  at extension so tab files are required to end in either .tsv or .tab and comma separated files are required to end in .csv
 
