@@ -47,6 +47,7 @@ And so on...
 
   csvsql "select brand,count(*) from beer.tab group by brand having count(*) > 2"
   csvsql "select * from beer.tab where brand like 'Red%'"
+  csvsql "select distinct(type) from beer.tab" 
 
 = Caveats =
 
