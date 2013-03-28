@@ -4,7 +4,10 @@ csvsql is a command line script that treates csv files as database tables.  csvs
 =Usage=
 Any query that is in the format 
 
-select X from Y    or
+select X from Y  
+
+or 
+
 select X from Y where Z
 
 should work if it is [http://www.h2database.com/html/grammar.html valid sql for the h2 database engine] should work.  This is probably best shown by examples. 
