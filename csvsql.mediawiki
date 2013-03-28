@@ -1,8 +1,8 @@
 =About=
-csvsql is a command line script that treates csv files as database tables.  csvsql allows you to perform arbitrary queries on those files, including multi-file joins. The core functionality is provided by the [http://www.h2database.com/html/main.html h2 database engine].  csvsql itself is written in [http://groovy.codehaus.org/ Groovy], but is simply run like like any command-line program. 
+csvsql is a command line script that treates csv and tsv files as database tables.  csvsql allows you to perform arbitrary queries on those files, including multi-file joins. The core functionality is provided by the [http://www.h2database.com/html/main.html h2 database engine].  csvsql itself is written in [http://groovy.codehaus.org/ Groovy], but is simply run like like any command-line program. 
 
 =Usage=
-Any query that is [http://www.h2database.com/html/grammar.html valid sql for the h2 database engine] should work.  Files can be either tab delimited or comma delimited and must end in one of .csv, .tsv, or .tab.  It is only necessary to mention the file name somewhere, anywhere, in the query at least once and the rest of the time you can refer to it as the table with the same root (e.g beer for beer.tab).  This is best shown by examples. 
+Any query that is [http://www.h2database.com/html/grammar.html valid sql for the h2 database engine] should work. Examples are the best way to see how to use csvsql. 
 
 Examples:
  csvsql "select * from people.csv where age > 40"
@@ -49,8 +49,11 @@ And so on...
 
   csvsql "select brand,count(*) from beer.tab group by brand having count(*) > 2"
 
+= Caveats =
 
-Currently all files in a given query must be in same format (tab or comma). The output format of the query will be in the same format as the input files.  csvsql infers file type by looking  at extension so tab files are required to end in either .tsv or .tab and comma separated files are required to end in .csv
+Files can be either tab delimited or comma delimited and must end in one of .csv, .tsv, or .tab.  It is necessary refer to the file by file name at least once in the query, but thereafter it can be referred to either with the file name or the root name (e.g. beer for beer.tab). 
+
+Currently all files referenced in a given query must be in same format (tab or comma). The output format of the query will be in the same format as the input files.  csvsql infers file type by looking  at extension so tab files are required to end in either .tsv or .tab and comma separated files are required to end in .csv
 
 = Installation =
 You will need to have Groovy installed, which in turn requires that you have a fairly recent version of Java installed.  Visit the [http://groovy.codehaus.org/ Groovy website] for [http://groovy.codehaus.org/Tutorial+1+-+Getting+started Groovy installation instructions] (basically download groovy tarball, untar, and put groovy/bin in your path).   Once Groovy is installed, just clone durbinlib, build it, and point your path to durbinlib/scripts:
