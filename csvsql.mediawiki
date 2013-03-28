@@ -32,6 +32,22 @@ You can also enter the query on multiple lines like:
   > from people.csv,children.csv
   > where people.name=children.name and people.age < 40"
 
+
+get distribution of values:
+  csvsql "select alcohol,count(*) from beer.tab group by alcohol"
+
+rename an output column:
+  csvsql "select brand,alcohol,price as SalesPrice from beer.tab order by price"
+
+alias names for convenience:
+ 
+ csvsql "select p.name,c.child from people.csv as p,children.csv as c where p.name=c.name"
+
+And so on...
+
+  csvsql "select brand,count(*) from beer.tab group by brand having count(*) > 2"
+
+
 csvsql can take either .tab or .csv files.  All files in a given query must be in same format. The output format of the query will be in the same format.  csvsql infers file type by looking  at extension so tab files are required to end in either .tsv or .tab and comma separated files are required to end in .csv
 
 = Installation =
