@@ -46,6 +46,7 @@ alias names for convenience:
 And so on...
 
   csvsql "select brand,count(*) from beer.tab group by brand having count(*) > 2"
+  csvsql "select * from beer.tab where brand like 'Red%'"
 
 = Caveats =
 
