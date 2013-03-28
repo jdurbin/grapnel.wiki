@@ -2,7 +2,12 @@
 csvsql is a command line script that treates csv files as database tables.  csvsql allows you to perform arbitrary queries on those files, including multi-file joins. The core functionality is provided by the [http://www.h2database.com/html/main.html h2 database engine].  csvsql itself is written in [http://groovy.codehaus.org/ Groovy], but is simply run like like any command-line program. 
 
 =Usage=
-Any query that is [http://www.h2database.com/html/grammar.html valid sql for the h2 database engine] should work.  This is probably best shown by examples. 
+Any query that is in the format 
+
+select X from Y    or
+select X from Y where Z
+
+should work if it is [http://www.h2database.com/html/grammar.html valid sql for the h2 database engine] should work.  This is probably best shown by examples. 
 
 Examples:
  csvsql "select * from people.csv where age > 40"
@@ -47,6 +52,9 @@ It is suggested that you set your environment variable to tell Groovy to start u
 
 = Implementation Details =
 The power for the sql queries comes from the [http://www.h2database.com/html/main.html h2 database engine] , which means that the sql support is much better than had I attempted to write my own sql parser.  
+
+= Planned Improvements =
+It should be fairly easy to lift the restriction that queries have the form "select X from Y" or "select X from Y where Z" to allow ANY arbitrary h2 database query.  
 
 = Performance =
 The main reason for writing csvsql to work with tables that are too large and cumbersome to explore in a spreadsheet.  I typically process csv files containing between 100k and 1M records, with usually a few hundred columns.   csvsql can perform a select on a file 100k rows in length and output 10k results to a file in 5-8 seconds on a 2007 MacBook Pro.   That includes the time to read and create the in-RAM database from the CSV file.  That seems pretty quick to me, quick enough that it isn't a problem creating the in-RAM database with each invocation.    Nonetheless, I may add an option to this script that creates a daemon that loads the tables and serves them as long as the daemon is running, and when run with a different option will look to an existing daemon for the tables.   The idea is to still be lighter-weight than most database creation options, for quick and dirty file exploration, but to get a speed boost for repeated queries to the same large file. 
