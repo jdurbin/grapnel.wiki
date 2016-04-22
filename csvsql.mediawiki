@@ -76,7 +76,7 @@ Doing "ant localinstall" will install all required .jar files in ~/.groovy/lib/,
  ant install
  export CLASSPATH=$CLASSPATH:"{pathtodurbinlib}/durbinlib/target/jar/*"
 
-This will copy the required libraries to durbinlib/target/jar/ and all them to the classpath.  Durbinlib can then be installed wherever you need it to be.  
+This will copy the required libraries to durbinlib/target/jar/ and add them to the classpath.  Durbinlib can then be installed wherever you need it to be.  
 
 It is suggested that you set your environment variable to tell Groovy to start up Java with a lot of RAM and to run in server mode which encourages early JIT which improves performance of long running jobs at the expense of startup time (or use -client if startup is more important to you and your queries are small):
 
