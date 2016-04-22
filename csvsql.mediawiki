@@ -70,7 +70,7 @@ You will need to have Groovy installed, which in turn requires that you have a f
  cd durbinlib
  ant install
  export PATH=$PATH:durbinlib/scripts/
- export CLASSPATH=$CLASSPATH:"durbinlib/target/jar/*"
+ export CLASSPATH=$CLASSPATH:"durbinlib/target/jar/*
 
 It is suggested that you set your environment variable to tell Groovy to start up Java with a lot of RAM and to run in server mode which encourages early JIT which improves performance of long running jobs at the expense of startup time (or use -client if startup is more important to you and your queries are small):
 
